@@ -1,0 +1,32 @@
+﻿# Maven build output
+target/
+
+# Local application data
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Production certificates and secrets
+certs/
+*.pem
+*.key
+*.pfx
+*.jks
+
+# Local configuration
+config/server.properties
+config/*.properties
+!config/*.properties.example
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Runtime files
+*.log
+logs/
+uploads/

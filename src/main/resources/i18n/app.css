@@ -1,0 +1,46 @@
+.root{-fx-font-family:"Segoe UI","Noto Sans Arabic",sans-serif;-fx-font-size:14px;-fx-background-color:#F7F9FC}
+.bar{-fx-background-color:#4C5197;-fx-padding:12}
+.button{-fx-background-color:#80C5EA;-fx-text-fill:#1d2050;-fx-background-radius:8;-fx-padding:8 16}
+.card{-fx-background-color:#DDF2DF;-fx-background-radius:10;-fx-padding:14}
+.ok{-fx-background-color:#DDF2DF;-fx-padding:16;-fx-font-size:18px}
+.bad{-fx-background-color:#FBE0E0;-fx-padding:16;-fx-font-size:18px}
+.brand{-fx-text-fill:white;-fx-font-size:18px;-fx-font-weight:bold}
+.barButton{-fx-background-color:#80C5EA;-fx-text-fill:#1d2050;-fx-background-radius:8;-fx-padding:6 14}
+.barText{-fx-text-fill:white}
+.busy{-fx-progress-color:white}
+.title{-fx-font-size:19px;-fx-font-weight:bold;-fx-text-fill:#1d2050}
+.stat{-fx-background-color:#DDF2DF;-fx-background-radius:10;-fx-padding:12}
+.statValue{-fx-font-size:24px;-fx-font-weight:bold;-fx-text-fill:#1d2050}
+.statLabel{-fx-text-fill:#3b4160}
+.fieldLabel{-fx-font-size:12px;-fx-text-fill:#3b4160}
+.csv{-fx-font-family:"Consolas","Courier New",monospace;-fx-font-size:12px}
+
+/* ---- participant event discovery (cards + details) ---- */
+.cardsScroll{-fx-background-color:transparent;-fx-padding:0}
+.cardsScroll > .viewport{-fx-background-color:transparent}
+.eventCard{-fx-background-color:white;-fx-background-radius:16;-fx-border-color:#E3E8F2;-fx-border-radius:16;-fx-border-width:1;-fx-effect:dropshadow(gaussian,rgba(29,32,80,0.10),18,0.12,0,6)}
+.eventCard:hover{-fx-border-color:#80C5EA;-fx-effect:dropshadow(gaussian,rgba(29,32,80,0.22),24,0.15,0,10)}
+.eventImageArea{-fx-background-color:#E8ECF5;-fx-background-radius:16 16 0 0}
+.eventImagePlaceholder{-fx-text-fill:#6B7280;-fx-font-size:13px;-fx-alignment:center}
+.eventSpinner{-fx-progress-color:#4C5197}
+.badge{-fx-text-fill:white;-fx-font-size:11px;-fx-font-weight:bold;-fx-padding:4 10;-fx-background-radius:999}
+.badgeOpen{-fx-background-color:#1E8E5A}
+.badgeUpcoming{-fx-background-color:#2A6FB0}
+.badgeFull{-fx-background-color:#B26A00}
+.badgeClosed{-fx-background-color:#6B7280}
+.badgeCancelled{-fx-background-color:#B42318}
+.eventCardTitle{-fx-font-size:17px;-fx-font-weight:bold;-fx-text-fill:#1d2050}
+.eventCardDesc{-fx-font-size:13px;-fx-text-fill:#4b5563}
+.eventCardInfo{-fx-font-size:12.5px;-fx-text-fill:#3b4160}
+.eventCardPrice{-fx-font-size:14px;-fx-font-weight:bold;-fx-text-fill:#1d2050}
+.eventCardButton{-fx-background-color:#4C5197;-fx-text-fill:white;-fx-font-weight:bold;-fx-background-radius:10;-fx-padding:9 14;-fx-cursor:hand}
+.eventCardButton:hover{-fx-background-color:#3b3f7f}
+.eventCardButton:disabled{-fx-opacity:0.55}
+.eventsPlaceholder{-fx-text-fill:#6B7280;-fx-font-size:15px;-fx-padding:60}
+.eventsError{-fx-background-color:#FBE0E0;-fx-text-fill:#7a1c1c;-fx-background-radius:10;-fx-padding:12 14}
+.eventHero{-fx-background-color:#E8ECF5;-fx-background-radius:18;-fx-min-height:200}
+.detailTitle{-fx-font-size:26px;-fx-font-weight:bold;-fx-text-fill:#1d2050}
+.eventDetailPanel{-fx-background-color:white;-fx-background-radius:14;-fx-border-color:#E3E8F2;-fx-border-radius:14;-fx-padding:18}
+.detailValue{-fx-font-size:15px;-fx-font-weight:bold;-fx-text-fill:#1d2050}
+.detailText{-fx-font-size:14px;-fx-text-fill:#374151}
+.registerNote{-fx-font-size:14px;-fx-font-weight:bold;-fx-text-fill:#1d2050}

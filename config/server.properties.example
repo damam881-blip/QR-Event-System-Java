@@ -1,0 +1,64 @@
+# QR Event System - server configuration example.
+# Copy to config/server.properties (gitignored) and adjust values.
+# Paths may use forward slashes on every OS; Windows accepts them too
+# (or use doubled backslashes, e.g. data\\event.db, in .properties files).
+
+server.bind.host=0.0.0.0
+server.tcp.port=9000
+server.workerThreads=8
+server.queueCapacity=64
+server.handshakeTimeoutSeconds=10
+server.readTimeoutSeconds=30
+
+database.path=data/event.db
+runtime.uploads.dir=data/uploads
+runtime.logs.dir=data/logs
+runtime.backups.dir=data/backups
+logging.level=INFO
+
+tls.keystore.path=certs/server-keystore.p12
+tls.keystore.password=
+tls.key.alias=qrevent-server
+tls.protocols=TLSv1.3,TLSv1.2
+
+# event.* describes the single legacy event. On first start (or --migrate) a
+# version-1 database is upgraded and these values become one PUBLISHED event
+# with id 1. After that, events are managed from the Admin app; only
+# event.maxCompanions and event.currency act as defaults for new events.
+event.name=Event
+event.maxSeats=3000
+event.ticketPrice=0
+event.maxCompanions=4
+event.currency=EGP
+event.paymentNote=
+event.vodafoneCash=
+event.instapay=
+
+security.rateLimit.maxAttempts=10
+security.rateLimit.windowSeconds=3600
+security.rateLimit.exemptLocalhost=true
+security.rateLimit.maxTrackedIps=10000
+
+# Participant self-service lookups (registration status + own ticket QR),
+# limited per client address in addition to registration attempts.
+security.lookup.maxAttempts=60
+security.lookup.windowSeconds=3600
+
+# Single administrator. Generate the hash with: --hash-password
+# Leave both empty to disable admin sign-in.
+admin.username=
+admin.passwordHash=
+security.session.ttlSeconds=1800
+security.adminLogin.maxAttempts=5
+security.adminLogin.windowSeconds=900
+
+# Ticket email (optional). When disabled, tickets are generated but not sent.
+mail.enabled=false
+mail.host=smtp.gmail.com
+mail.port=465
+mail.username=
+mail.password=
+mail.from=
+mail.ssl=true
+
+image.maxConcurrent=1
