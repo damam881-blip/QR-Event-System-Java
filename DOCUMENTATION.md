@@ -802,21 +802,7 @@ The documentation does not state a fixed test count because the count can change
 | Database is busy | Concurrent writes or an external process holds a lock | Ensure no second server instance or database browser is writing to the same file; retry after contention clears |
 | Email is not sent | SMTP is disabled or credentials/host/port are incomplete | Review `mail.enabled` and `mail.*` configuration; tickets remain available in-app |
 
-## 18. Future Improvements
-
-The following are potential enhancements, not claims about current functionality:
-
-- Add direct camera-based QR scanning to the volunteer client.
-- Add a secure deployment guide for production certificate issuance and rotation.
-- Add structured audit-event export and operational monitoring.
-- Add configurable administrator accounts and finer-grained administrative permissions.
-- Add automated backup retention and scheduled restore verification.
-- Add deployment automation and a CI pipeline with test and artifact publication.
-- Add pagination for very large event, attendee, and registration datasets.
-- Add a formal API compatibility policy and generated protocol reference.
-- Evaluate a server database other than SQLite only if deployment scale and operational requirements justify the added complexity.
-
-## 19. Glossary
+## 18. Glossary
 
 | Term | Meaning |
 |---|---|
@@ -833,7 +819,7 @@ The following are potential enhancements, not claims about current functionality
 | Idempotent migration | A migration that can safely be run again after it has completed |
 | WAL | SQLite write-ahead logging mode |
 
-## 20. Source of Truth and Maintenance
+## 19. Source of Truth and Maintenance
 
 This document is intended to accompany the implementation. When code changes, update the relevant documentation sections and command tables in the same change. The implementation and tests are authoritative if a discrepancy is found.
 
