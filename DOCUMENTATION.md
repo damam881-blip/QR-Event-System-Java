@@ -92,53 +92,46 @@ Dependency versions are managed in `pom.xml`. The project compiler release is Ja
 
 The system follows a client-server architecture with clear separation between presentation, transport, application services, and persistence.
 
-```text
-+----------------------+     +------------------------+
-| Admin JavaFX Client  |     | Participant JavaFX     |
-| AdminApp             |     | ClientApp              |
-+----------+-----------+     +------------+-----------+
-           |                              |
-           |         TLS over TCP         |
-           +---------------+--------------+
-                           |
-                 +---------v----------+
-                 |      TlsServer     |
-                 | accept + workers   |
-                 +---------+----------+
-                           |
-                 +---------v----------+
-                 |       Router       |
-                 | command dispatch   |
-                 +---------+----------+
-                           |
-       +-------------------+--------------------+
-       |                   |                    |
-+------v------+    +-------v--------+   +-------v---------+
-| EventService|    |Registration    |   | AdminService    |
-|             |    |Service         |   |                 |
-+------+------+    +-------+--------+   +-------+---------+
-       |                   |                    |
-       +-------------------+--------------------+
-                           |
-                  +--------v---------+
-                  | VolunteerService |
-                  +--------+---------+
-                           |
-                  +--------v---------+
-                  | Repositories /   |
-                  | Transactions     |
-                  +--------+---------+
-                           |
-                  +--------v---------+
-                  | SQLite Database |
-                  +------------------+
+```mermaid
+flowchart TB
+  subgraph CLIENTS["JavaFX Desktop Clients"]
+    A["AdminApp<br/>Administrator"]
+    P["ClientApp<br/>Participant"]
+    V["VolunteerApp<br/>Volunteer"]
+  end
 
-+-----------------------+
-| Volunteer JavaFX      |
-| VolunteerApp          |
-+-----------+-----------+
-            |
-            +------------- TLS/TCP to the same server
+  NET["Encrypted Network Channel<br/>TLS 1.3 / TLS 1.2 • TCP • Length-prefixed JSON"]
+
+  subgraph SERVER["Java Server • Authoritative Business Logic"]
+    TS["TlsServer<br/>SSLServerSocket • Bounded Worker Pool"]
+    R["Router<br/>Command Dispatch and Session Checks"]
+
+    subgraph SERVICES["Application Services"]
+      ES["EventService"]
+      RS["RegistrationService"]
+      AS["AdminService"]
+      VS["VolunteerService"]
+    end
+
+    DATA["Database • Repositories • Transactions"]
+    DB[("SQLite Database<br/>Schema Version 2")]
+
+    TS --> R
+    R --> ES
+    R --> RS
+    R --> AS
+    R --> VS
+    ES --> DATA
+    RS --> DATA
+    AS --> DATA
+    VS --> DATA
+    DATA --> DB
+  end
+
+  A --> NET
+  P --> NET
+  V --> NET
+  NET --> TS
 ```
 
 ### 4.1 Presentation Layer
