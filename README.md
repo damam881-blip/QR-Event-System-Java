@@ -345,14 +345,5 @@ src/test/java/com/qrevent/    unit + TLS integration tests (see HANDOFF.md)
 All SQL lives in `db/Repositories.java`, migration DDL in `db/Database.java`,
 and command dispatch in `server/Router.java`.
 
-## Not implemented / limitations
 
-- Announcements / multicast notifications.
-- In-app event settings stored back into `server.properties` (events are stored
-  in the database; `event.*` only seeds the migrated legacy event and defaults).
-- Legacy Python data import beyond the in-place SQLite schema migration.
-- Camera/QR scanning in the GUI (paste/type QR content or manual lookup instead).
-- Localized server error messages: the GUI shows server messages in English and
-  localizes its own labels and known check-in outcomes.
-- Automatic background backup scheduler (`--backup` and pre-migration backups
-  are provided).
+
